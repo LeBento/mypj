@@ -15,6 +15,12 @@ dependencies:
   latlong2: ^0.9.1
   image_picker: ^1.0.8
   geolocator: ^9.0.2
+  camera: ^0.10.5+5
+  http: ^1.1.0
+  firebase_core: ^3.15.2
+  firebase_auth: ^5.6.3
+  cloud_firestore: ^5.6.12
+  firebase_storage: ^12.4.10
 
 dev_dependencies:
   flutter_test:
@@ -23,3 +29,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/images/

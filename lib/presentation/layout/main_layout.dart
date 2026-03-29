@@ -6,7 +6,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_application_2/presentation/screen/notification/notification_main_screen.dart';
 
 class MainLayout extends StatefulWidget {
-  const MainLayout({super.key});
+  const MainLayout({super.key, required this.username});
+
+  final String username;
 
   @override
   _MainLayoutState createState() => _MainLayoutState();
@@ -21,27 +23,33 @@ class _MainLayoutState extends State<MainLayout> {
   // static const int notificationTab = 3;
   // static const int themeTab = 4;
 
-  final List<Widget> _screens = const [
-    ProfileScreen(),
-    NotificationMainScreen(),
-    MapScreen(),
-  ];
+  late final List<Widget> _screens;
 
-  List<BottomNavigationBarItem> _buildNavBarItems() {
-    return [
-      _svgNavBarItem('assets/svgs/cart-shopping.svg', 'Profile'),
-      _svgNavBarItem('assets/svgs/cart-shopping.svg', 'Scan'),
-      _svgNavBarItem('assets/svgs/briefcase.svg', 'Map'),
+  @override
+  void initState() {
+    super.initState();
+    _screens = [
+      ProfileScreen(username: widget.username),
+      const NotificationMainScreen(),
+      const MapScreen(),
     ];
   }
 
-  BottomNavigationBarItem _svgNavBarItem(String asset, String label) {
+  List<BottomNavigationBarItem> _buildNavBarItems() {
+    return [
+      _iconNavBarItem(Icons.person, 'Profile'),
+      _iconNavBarItem(Icons.qr_code_scanner, 'Scan'),
+      _iconNavBarItem(Icons.map, 'Map'),
+    ];
+  }
+
+  BottomNavigationBarItem _iconNavBarItem(IconData icon, String label) {
     return BottomNavigationBarItem(
       icon: NavIcon(
-        icon: SvgIcon(asset: asset, color: AppColors.textPrimary),
+        icon: Icon(icon, color: AppColors.textPrimary),
       ),
       activeIcon: NavActiveIcon(
-        icon: SvgIcon(asset: asset, color: AppColors.textPrimary),
+        icon: Icon(icon, color: AppColors.textPrimary),
       ),
       label: label,
     );
@@ -59,7 +67,7 @@ class _MainLayoutState extends State<MainLayout> {
           });
         },
         type: BottomNavigationBarType.fixed,
-        backgroundColor: AppColors.surface,
+        backgroundColor: AppColors.surfaceVariant,
         selectedItemColor: AppColors.textPrimary,
         unselectedItemColor: AppColors.textPrimary,
         selectedIconTheme: const IconThemeData(size: 22),
